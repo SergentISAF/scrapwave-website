@@ -29,14 +29,22 @@ Fuld GDD: [SergentISAF/ScrapWave-Survivors](https://github.com/SergentISAF/Scrap
 
 **Æstetik:** retro-arcade terminal møder industriel skema-tegning. CRT-fosfor, svage scanlines, subtil RGB chromatic fringe på overskrifter, blueprint-grid som synlig del af layoutet, nittet-og-plade panel-krom, advarselsstriber som sparsomme accenter. **IKKE** generisk "gamer dark" med lilla gradients. **IKKE** glassmorphism. **IKKE** Inter eller Space Grotesk.
 
-**Palet:**
-- Baggrund: dyb gunmetal (`#0E1316` eller lignende)
-- Primær tekst: bone white
-- Hot accent: burnt ember orange (`#FF6A2B`-ish) — brugt som muzzle flash, sparsomt
-- Sekundær: dusty teal
-- CTA "JOIN WAITLIST": rust red, reserveret alene til primær CTA
+**Palet (ekstraheret direkte fra hero-art — se `assets/palette.json`):**
 
-Begrænsningen ER signaturen. Hold hue-tællet lavt.
+```css
+:root {
+  --bg-deep:      #101020;  /* dyb gunmetal, 9.5% af hero */
+  --bg-panel:     #1a2228;  /* brug til sektions-paneler, lidt lysere end bg-deep */
+  --text-body:    #E8E4D8;  /* bone white */
+  --text-muted:   #A5B0B3;  /* dæmpet grå-teal til sekundær tekst */
+  --accent-teal:  #507070;  /* dusty teal, dominerende i billedet */
+  --accent-teal-deep: #203030;  /* mørk teal til dybde/shadows */
+  --accent-ember: #f08010;  /* lys hot orange — muzzle flash, hover glow */
+  --accent-rust:  #d03000;  /* rust red — RESERVERET til primær CTA "JOIN WAITLIST" */
+}
+```
+
+Begrænsningen ER signaturen. Hold hue-tællet lavt. `--accent-rust` må KUN bruges på den primære CTA.
 
 **Typografi:**
 - Display (hero + section headers): distinkt pixel/bitmap-font — VT323, Silkscreen, Press Start 2P eller tilsvarende fra Google Fonts
@@ -57,7 +65,13 @@ Begrænsningen ER signaturen. Hold hue-tællet lavt.
 
 ## Påkrævede sektioner
 
-1. **Hero** — bitmap-headline med spil-titel, USP-tagline, primær CTA (email + knap "JOIN WAITLIST"), sekundær CTA ("WISHLIST ON STEAM" → `#steam` placeholder). Plads til hero-art: `/assets/hero.png` (16:9).
+1. **Hero** — bitmap-headline med spil-titel, USP-tagline, primær CTA (email + knap "JOIN WAITLIST"), sekundær CTA ("WISHLIST ON STEAM" → `#steam` placeholder). Hero-art serveres via `<picture>` med WebP + JPEG fallback:
+   ```html
+   <picture>
+     <source srcset="assets/hero.webp" type="image/webp">
+     <img src="assets/hero.jpg" alt="ScrapWave Survivors key art" width="2912" height="1632">
+   </picture>
+   ```
 2. **"The Choice"** — forklar shoot-vs-build-spændingen i 2-3 linjer. To kolonner: SHOOT (våben-upgrades) vs BUILD (towers). ASCII-dividers eller vs-diagram.
 3. **"Core Loop"** — nummereret, diagrammatisk breakdown af 15-20 min runnet (wave → scrap → valg → næste wave → boss hver 5.). Stilet som teknisk manual.
 4. **"At Launch"** — content-stats som scoreboard-readout: 3 arenaer, 6-8 towers, 6-8 våben, 15-20 fjender, 3 bosses. Store tal, mono-font, terminal-flavor.
@@ -71,6 +85,34 @@ Begrænsningen ER signaturen. Hold hue-tællet lavt.
 - **A11y:** rigtige form-labels, `focus-visible` rings i ember-accent, semantiske landmarks, tekst-kontrast ≥ 4.5:1.
 - **Performance:** nul eksterne JS-libs. Fonte via Google Fonts `<link>`. Inline SVG til ikoner — ingen icon-libraries.
 - **Deploy-target:** GitHub Pages eller Cloudflare Pages (samme repo).
+
+## Færdige assets (brug direkte)
+
+Alle genereret fra Midjourney key visual og optimeret via `scripts/build-assets.mjs`.
+
+| Fil | Brug | Størrelse |
+|---|---|---|
+| `assets/hero.webp` | Primær hero-art | ~376 KB |
+| `assets/hero.jpg` | Hero JPEG-fallback | ~397 KB |
+| `assets/hero-alt.webp` / `.jpg` | Backup-variant | ~354 / 295 KB |
+| `assets/og-image.jpg` | Open Graph / Twitter Card (1200x630) | ~132 KB |
+| `assets/favicon-32.png` | Favicon (32x32) | ~3 KB |
+| `assets/favicon-192.png` | PWA icon (192x192) | ~81 KB |
+| `assets/apple-touch-icon.png` | iOS (180x180) | ~72 KB |
+| `assets/palette.json` | Ekstraheret palet fra hero | — |
+
+**Påkrævede `<head>`-tags:**
+```html
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<meta property="og:title" content="ScrapWave Survivors">
+<meta property="og:description" content="A survivor-like where every second you must choose: shoot, or build. Waves won't wait.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+```
 
 ## Differentieringspunkt (huskes af besøgende)
 

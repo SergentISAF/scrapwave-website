@@ -16,6 +16,9 @@ dist/
 build/
 .cache/
 
+# Raw Midjourney-output (bevar lokalt, committe ikke)
+assets/drafts/
+
 # Local envs
 .env
 .env.local
