@@ -3,7 +3,7 @@
 Venteliste-landingsside for indie-spillet **ScrapWave Survivors**.
 
 - **Spil-repo:** [SergentISAF/ScrapWave-Survivors](https://github.com/SergentISAF/ScrapWave-Survivors)
-- **Launch-vindue:** 1. december 2026 (Steam, Windows primært)
+- **Launch-vindue:** ?
 - **Udvikler:** Dan Kristoffer Holmstad (solo, supervisor-model med Claude Code)
 
 ## Om spillet
